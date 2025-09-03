@@ -62,6 +62,25 @@
                 this.openPopup();
             });
 
+            // Close popup when mouse leaves the marker or popup
+            marker.on('mouseout', function (e) {
+                // Add a small delay to allow moving the mouse to the popup
+                setTimeout(() => {
+                    // Only close if the mouse isn't over the popup
+                    if (!document.querySelector('.leaflet-popup:hover')) {
+                        this.closePopup();
+                    }
+                }, 100);
+            });
+
+            // Also close popup when mouse leaves the popup itself
+            marker.on('popupopen', function (e) {
+                const popup = e.popup;
+                popup.getElement().addEventListener('mouseleave', () => {
+                    marker.closePopup();
+                });
+            });
+
             // Update coordinates when marker is dragged
             marker.on('drag', function(e) {
                 const newPos = e.target.getLatLng();
