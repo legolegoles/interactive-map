@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Map with Pins</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        #map { 
+            height: 100vh; 
+            width: 100vw; 
+        }
+        .leaflet-popup-content-wrapper {
+            @apply bg-white rounded-lg shadow-lg;
+        }
+        .leaflet-popup-content {
+            @apply p-2 text-gray-700 font-medium;
+        }
+        .leaflet-popup-close-button {
+            @apply text-gray-500 hover:text-gray-700 transition-colors;
+        }
+    </style>
+</head>
+<body>
+    <div id="map" class="relative z-0"></div>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        // Initialize the map centered at [0, 0] with zoom level 2
+        const map = L.map('map').setView([0, 0], 2);
+
+        // Add the OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 19
+        }).addTo(map);
+
+        // Handle map click events to add markers
+        map.on('click', function (e) {
+            const { lat, lng } = e.latlng;
+            
+            // Create a marker at the clicked location
+            const marker = L.marker([lat, lng], {
+                draggable: true // Enable marker dragging (from "Could Have" requirements)
+            }).addTo(map);
+
+            // Create popup content with formatted coordinates
+            const popupContent = `
+                <div class="text-center">
+                    <span class="font-semibold">${lat.toFixed(4)}, ${lng.toFixed(4)}</span>
+                </div>
+            `;
+
+            // Bind popup to marker with custom options
+            marker.bindPopup(popupContent, {
+                closeButton: true,
+                closeOnClick: false
+            });
+
+            // Show popup on hover
+            marker.on('mouseover', function (e) {
+                this.openPopup();
+            });
+
+            // Update coordinates when marker is dragged
+            marker.on('drag', function(e) {
+                const newPos = e.target.getLatLng();
+                const newContent = `
+                    <div class="text-center">
+                        <span class="font-semibold">${newPos.lat.toFixed(4)}, ${newPos.lng.toFixed(4)}</span>
+                    </div>
+                `;
+                e.target.setPopupContent(newContent);
+            });
+        });
+    </script>
+</body>
+</html>
