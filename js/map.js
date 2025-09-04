@@ -53,7 +53,7 @@ map.on('click', function (e) {
         });
     });
 
-    // Update coordinates when marker is dragged
+    // Update coordinates while marker is being dragged
     marker.on('drag', function(e) {
         const newPos = e.target.getLatLng();
         const newContent = `
@@ -62,5 +62,17 @@ map.on('click', function (e) {
             </div>
         `;
         e.target.setPopupContent(newContent);
+    });
+
+    // Show popup when dragging ends
+    marker.on('dragend', function(e) {
+        const finalPos = e.target.getLatLng();
+        const finalContent = `
+            <div class="text-center">
+                <span class="font-semibold">${finalPos.lat.toFixed(4)}, ${finalPos.lng.toFixed(4)}</span>
+            </div>
+        `;
+        e.target.setPopupContent(finalContent);
+        e.target.openPopup();
     });
 });
