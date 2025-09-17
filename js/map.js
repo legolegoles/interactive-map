@@ -19,7 +19,7 @@ map.on('click', function (e) {
     // Create popup content with formatted coordinates
     const popupContent = `
         <div class="text-center">
-            <span class="font-semibold">${lat.toFixed(4)}, ${lng.toFixed(4)}</span>
+            <span class="font-semibold">${lat.toFixed(6)}, ${lng.toFixed(6)}</span>
         </div>
     `;
 
@@ -58,7 +58,7 @@ map.on('click', function (e) {
         const newPos = e.target.getLatLng();
         const newContent = `
             <div class="text-center">
-                <span class="font-semibold">${newPos.lat.toFixed(4)}, ${newPos.lng.toFixed(4)}</span>
+                <span class="font-semibold">${newPos.lat.toFixed(6)}, ${newPos.lng.toFixed(6)}</span>
             </div>
         `;
         e.target.setPopupContent(newContent);
@@ -69,7 +69,7 @@ map.on('click', function (e) {
         const finalPos = e.target.getLatLng();
         const finalContent = `
             <div class="text-center">
-                <span class="font-semibold">${finalPos.lat.toFixed(4)}, ${finalPos.lng.toFixed(4)}</span>
+                <span class="font-semibold">${finalPos.lat.toFixed(6)}, ${finalPos.lng.toFixed(6)}</span>
             </div>
         `;
         e.target.setPopupContent(finalContent);
