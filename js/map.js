@@ -1,5 +1,5 @@
-// Initialize the map centered at London coordinates with zoom level 8
-const map = L.map('map').setView([51.5074, -0.1278], 8);
+// Initialize the map centered at BGC, Taguig, Philippines coordinates with zoom level 15
+const map = L.map('map').setView([14.5508, 121.0505], 15);
 
 // Add the OpenStreetMap tiles
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
