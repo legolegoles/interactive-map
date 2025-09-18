@@ -16,6 +16,14 @@ map.on('click', function (e) {
         draggable: true // Enable marker dragging (from "Could Have" requirements)
     }).addTo(map);
 
+    // Create a circle around the marker with 250m radius
+    const circle = L.circle([lat, lng], {
+        radius: 250,  // radius in meters
+        color: 'black',
+        fill: false,
+        weight: 1
+    }).addTo(map);
+
     // Create popup content with formatted coordinates
     const popupContent = `
         <div class="text-center">
@@ -53,7 +61,7 @@ map.on('click', function (e) {
         });
     });
 
-    // Update coordinates while marker is being dragged
+    // Update coordinates and circle position while marker is being dragged
     marker.on('drag', function(e) {
         const newPos = e.target.getLatLng();
         const newContent = `
@@ -62,6 +70,7 @@ map.on('click', function (e) {
             </div>
         `;
         e.target.setPopupContent(newContent);
+        circle.setLatLng(newPos); // Update circle position to follow marker
     });
 
     // Show popup when dragging ends
